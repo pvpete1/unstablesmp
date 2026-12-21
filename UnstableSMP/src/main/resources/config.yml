@@ -1,0 +1,86 @@
+# ---------------------------------------------------------------
+# Unstable SMP config. Locations are NOT stored here; set them in game
+# with /unstable set <name> (saved to locations.yml).
+# ---------------------------------------------------------------
+
+bots:
+  # ENTITY  = built-in vanilla NPCs and enemies (no VexBot needed, lag-friendly)
+  # VEXBOT  = drive VexBot by running the console commands below
+  mode: ENTITY
+  npc-entity: VILLAGER
+  vexbot:
+    # EDIT THESE to match VexBot's real commands before using mode VEXBOT.
+    # Placeholders: {name} {world} {x} {y} {z}
+    spawn: "vexbot spawn {name} {world} {x} {y} {z}"
+    remove: "vexbot remove {name}"
+
+# Radius (blocks) of the choose-a-side zone around /unstable set choose
+choose-zone-radius: 8
+
+npcs:
+  belle:
+    name: Floating_Belle
+    trigger-radius: 6
+    stay-seconds: 15
+    cooldown-seconds: 60
+    chicken: 10
+    line-delay-ticks: 50
+    lines:
+      - "Welcome to Parrot's Kingdom!"
+      - "Take some cooked chicken. You'll need your strength out there."
+  recruiter-law:
+    name: LawRecruiter98
+    line-delay-ticks: 50
+    lines:
+      - "Join the law. Protect the people of Unstable SMP."
+  recruiter-bandit:
+    name: BanditMember46
+    line-delay-ticks: 50
+    lines:
+      - "Join us. Take what you want, answer to no one."
+  giver-law:
+    name: SargeLAW
+  giver-bandit:
+    name: BanditLeader46
+
+mission:
+  giver-radius: 6       # how close you must be to your contact for /mission
+  arena-radius: 8       # enemies spawn within this many blocks of the arena point
+  ranks-every: 3        # rank up after this many completed missions
+
+ranks:
+  law: [Recruit, Deputy, Sergeant, Captain, Marshal]
+  bandit: [Thug, Raider, Enforcer, Lieutenant, Warlord]
+
+# Starter kits. The bandit kit is a placeholder copy of the law kit; change it.
+kits:
+  law:
+    - { item: DIAMOND_HELMET, enchants: { protection: 2, unbreaking: 3 } }
+    - { item: DIAMOND_CHESTPLATE, enchants: { protection: 2, unbreaking: 3 } }
+    - { item: DIAMOND_LEGGINGS, enchants: { protection: 2, unbreaking: 3 } }
+    - { item: DIAMOND_BOOTS, enchants: { protection: 2, unbreaking: 3 } }
+    - { item: DIAMOND_SWORD, enchants: { sharpness: 3, unbreaking: 3 } }
+    - { item: DIAMOND_AXE, enchants: { sharpness: 3, unbreaking: 3 } }
+    - { item: DIAMOND_PICKAXE, enchants: { efficiency: 3, unbreaking: 3 } }
+  bandit:
+    - { item: DIAMOND_HELMET, enchants: { protection: 2, unbreaking: 3 } }
+    - { item: DIAMOND_CHESTPLATE, enchants: { protection: 2, unbreaking: 3 } }
+    - { item: DIAMOND_LEGGINGS, enchants: { protection: 2, unbreaking: 3 } }
+    - { item: DIAMOND_BOOTS, enchants: { protection: 2, unbreaking: 3 } }
+    - { item: DIAMOND_SWORD, enchants: { sharpness: 3, unbreaking: 3 } }
+    - { item: DIAMOND_AXE, enchants: { sharpness: 3, unbreaking: 3 } }
+    - { item: DIAMOND_PICKAXE, enchants: { efficiency: 3, unbreaking: 3 } }
+
+# Missions run in order and loop. Types: KILL, DEFEND, GATHER.
+# Each needs an arena point: /unstable set arena.<id>
+# KILL:   amount enemies. DEFEND: survive duration seconds, waves of wave-size every wave-interval seconds.
+# GATHER: bring amount of material.
+missions:
+  law:
+    - { id: law_1, type: KILL, title: "Clear the Ridge", story: "Bandits have camped on the ridge. Take them out.", enemy-name: "Ridge Bandit", enemy-type: PILLAGER, amount: 5 }
+    - { id: law_2, type: DEFEND, title: "Hold the Checkpoint", story: "Bandits are raiding the checkpoint. Hold it.", enemy-name: "Raider", enemy-type: VINDICATOR, duration: 60, wave-size: 3, wave-interval: 15 }
+    - { id: law_3, type: GATHER, title: "Supply Run", story: "The garrison needs wood. Bring it back.", material: OAK_LOG, amount: 16 }
+  bandit:
+    - { id: bandit_1, type: KILL, title: "Ambush the Patrol", story: "A law patrol is passing through. Ambush it.", enemy-name: "Patrol Deputy", enemy-type: VINDICATOR, amount: 5 }
+    - { id: bandit_2, type: DEFEND, title: "Guard the Stash", story: "The law is coming for our stash. Hold them off.", enemy-name: "Deputy", enemy-type: VINDICATOR, duration: 60, wave-size: 3, wave-interval: 15 }
+    - { id: bandit_3, type: GATHER, title: "Loot Run", story: "We need supplies. Gather some wood.", material: OAK_LOG, amount: 16 }

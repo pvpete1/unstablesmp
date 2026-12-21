@@ -1,0 +1,16 @@
+name: UnstableSMP
+version: 1.0.0
+main: dev.unstablesmp.UnstablePlugin
+api-version: '1.21'
+softdepend: [VexBot, Vexbot]
+commands:
+  mission:
+    description: Take the next mission, check status, or abandon it
+    usage: /mission [status|abandon]
+  unstable:
+    description: Admin commands for Unstable SMP
+    usage: /unstable <set|reload|role|reset>
+    permission: unstable.admin
+permissions:
+  unstable.admin:
+    default: op
